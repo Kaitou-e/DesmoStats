@@ -9,7 +9,7 @@ export type Hooks = {
     row: number,
     column: number,
     oldValue: any,
-    newValue: any
+    newValue: any,
   ) => void;
   afterSelectionChange?: (sheetId: string, selection: Selection) => void;
   beforeRenderRowHeaderCell?: (
@@ -18,7 +18,7 @@ export type Hooks = {
     top: number,
     width: number,
     height: number,
-    ctx: CanvasRenderingContext2D
+    ctx: CanvasRenderingContext2D,
   ) => boolean;
   afterRenderRowHeaderCell?: (
     rowNumber: string,
@@ -26,7 +26,7 @@ export type Hooks = {
     top: number,
     width: number,
     height: number,
-    ctx: CanvasRenderingContext2D
+    ctx: CanvasRenderingContext2D,
   ) => void;
   beforeRenderColumnHeaderCell?: (
     columnChar: string,
@@ -34,7 +34,7 @@ export type Hooks = {
     left: number,
     width: number,
     height: number,
-    ctx: CanvasRenderingContext2D
+    ctx: CanvasRenderingContext2D,
   ) => boolean;
   afterRenderColumnHeaderCell?: (
     columnChar: string,
@@ -42,11 +42,11 @@ export type Hooks = {
     left: number,
     width: number,
     height: number,
-    ctx: CanvasRenderingContext2D
+    ctx: CanvasRenderingContext2D,
   ) => void;
   beforeRenderCellArea?: (
     cells: CellMatrix,
-    ctx: CanvasRenderingContext2D
+    ctx: CanvasRenderingContext2D,
   ) => boolean;
   beforeRenderCell?: (
     cell: Cell | null,
@@ -58,7 +58,7 @@ export type Hooks = {
       endX: number;
       endY: number;
     },
-    ctx: CanvasRenderingContext2D
+    ctx: CanvasRenderingContext2D,
   ) => boolean;
   afterRenderCell?: (
     cell: Cell | null,
@@ -70,7 +70,7 @@ export type Hooks = {
       endX: number;
       endY: number;
     },
-    ctx: CanvasRenderingContext2D
+    ctx: CanvasRenderingContext2D,
   ) => void;
   beforeCellMouseDown?: (
     cell: Cell | null,
@@ -81,7 +81,7 @@ export type Hooks = {
       startColumn: number;
       endRow: number;
       endColumn: number;
-    }
+    },
   ) => boolean;
   afterCellMouseDown?: (
     cell: Cell | null,
@@ -92,18 +92,18 @@ export type Hooks = {
       startColumn: number;
       endRow: number;
       endColumn: number;
-    }
+    },
   ) => void;
   beforePaste?: (
     selection: Selection[] | undefined,
-    content: string
+    content: string,
   ) => boolean;
   beforeUpdateComment?: (row: number, column: number, value: any) => boolean;
   afterUpdateComment?: (
     row: number,
     column: number,
     oldValue: any,
-    value: any
+    value: any,
   ) => void;
   beforeInsertComment?: (row: number, column: number) => boolean;
   afterInsertComment?: (row: number, column: number) => void;
@@ -118,7 +118,7 @@ export type Hooks = {
   beforeUpdateSheetName?: (
     id: string,
     oldName: string,
-    newName: string
+    newName: string,
   ) => boolean;
   afterUpdateSheetName?: (id: string, oldName: string, newName: string) => void;
 };
@@ -160,8 +160,8 @@ export type Settings = {
 };
 
 export const defaultSettings: Required<Settings> = {
-  column: 5, // 空表格默认的列数量
-  row: 10, // 空表格默认的行数据量
+  column: 10, // 空表格默认的列数量
+  row: 30, // 空表格默认的行数据量
   addRows: 50, // It will add the rows when we click on add row button
   showToolbar: true, // 是否显示工具栏
   showFormulaBar: true, // 是否显示公式栏
