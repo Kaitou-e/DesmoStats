@@ -40,7 +40,7 @@ function handle2TTest(
   let selectCol2 = new MyGuiVar("");
   let freqSelectCol2 = new MyGuiVar("");
 
-  let altHyp = new MyGuiVar("μ != μ0");
+  let altHyp = new MyGuiVar("μ1 != μ2");
 
   function zzzTest() {
     if (selectCol1.value != "" && Number(sampleSize1.value) === 0) {
@@ -81,7 +81,7 @@ function handle2TTest(
       Number(sampleSize2.value),
       "two-sided"
     );
-    if (altHyp.value.toString() === "μ > μ0") {
+    if (altHyp.value.toString() === "μ1 > μ2") {
       testres = twoSampleTTest(
         Number(mSample1.value),
         Number(sampleSD1.value),
@@ -91,7 +91,7 @@ function handle2TTest(
         Number(sampleSize2.value),
         "greater"
       );
-    } else if (altHyp.value.toString() === "μ < μ0") {
+    } else if (altHyp.value.toString() === "μ1 < μ2") {
       testres = twoSampleTTest(
         Number(mSample1.value),
         Number(sampleSD1.value),

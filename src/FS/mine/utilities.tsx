@@ -163,7 +163,7 @@ export function getMultiColNum(
     let row = [];
     for (const x of cols) {
       const v = toFloat(data[y][x]);
-      if (!v) allNum = false;
+      if (v === null) allNum = false;
       row.push(v);
     }
     if (allValidNumInOneRow) {
@@ -174,7 +174,7 @@ export function getMultiColNum(
       }
     } else {
       for (let i = 0; i < cols.length; i++) {
-        if (!row[i]) continue;
+        if (row[i] === null) continue;
         res[i].push(row[i]);
       }
     }
@@ -209,7 +209,7 @@ export function getMultiColValidRowIndex(
     let row = [];
     for (const x of cols) {
       const v = toFloat(data[y][x]);
-      if (!v) allNum = false;
+      if (v === null) allNum = false;
       row.push(v);
     }
     if (allNum) {

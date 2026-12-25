@@ -46,9 +46,9 @@ function handleTTest(
         exclRow1.value as boolean
       );
       const dataStats = oneVarStats(flat);
-      mSample.setValue(dataStats.mean.toFixed(5));
-      sampleSD.setValue(dataStats.sampleSD.toFixed(5));
-      sampleSize.setValue(dataStats.ssize.toFixed(0));
+      mSample.setValue(dataStats.mean);
+      sampleSD.setValue(dataStats.sampleSD);
+      sampleSize.setValue(dataStats.ssize);
     }
 
     let testres = oneSampleTTest(
@@ -80,7 +80,7 @@ function handleTTest(
       ["t-score", testres.t.toFixed(5)],
       ["P value", testres.pValue.toFixed(5)],
       ["df", testres.df.toFixed(0)],
-      ["Sample mean", mSample.value],
+      ["Sample mean", Number(mSample.value).toFixed(5)],
       ["Sx", Number(sampleSD.value).toFixed(5)],
       ["n", sampleSize.value],
     ];

@@ -8,8 +8,8 @@ export function handleGeoPdf(
     content: string | React.ReactNode,
     type?: "ok" | "yesno",
     onOk?: () => void,
-    onCancel?: () => void
-  ) => void
+    onCancel?: () => void,
+  ) => void,
 ) {
   let xVal = new MyGuiVar(0);
   let df = new MyGuiVar(0.5);
@@ -38,7 +38,7 @@ export function handleGeoPdf(
     "yesno", // the type of dialog yesno or ok
     () => {
       showDialog(true, zzzTest(), "ok");
-    } // CAll back function when "OK" clicked.
+    }, // CAll back function when "OK" clicked.
   );
 }
 
@@ -48,8 +48,8 @@ export function handleGeoCdf(
     content: string | React.ReactNode,
     type?: "ok" | "yesno",
     onOk?: () => void,
-    onCancel?: () => void
-  ) => void
+    onCancel?: () => void,
+  ) => void,
 ) {
   let lowb = new MyGuiVar(0);
   let upb = new MyGuiVar(1);
@@ -61,7 +61,7 @@ export function handleGeoCdf(
     }
     const distres =
       cdf(Number(upb.value) - 1, Number(sd.value)) -
-      cdf(Number(lowb.value) - 1, Number(sd.value));
+      cdf(Math.ceil(Number(lowb.value)) - 2, Number(sd.value));
     return (
       <div>
         <h2>Geometric Cdf</h2>
@@ -84,6 +84,6 @@ export function handleGeoCdf(
     "yesno", // the type of dialog yesno or ok
     () => {
       showDialog(true, zzzTest(), "ok");
-    } // CAll back function when "OK" clicked.
+    }, // CAll back function when "OK" clicked.
   );
 }
